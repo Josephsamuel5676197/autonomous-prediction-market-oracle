@@ -332,7 +332,7 @@
 )
   (let (
     (market-data (unwrap! (map-get? prediction-markets { market-id: market-id }) ERR_INVALID_MARKET))
-    (prediction-id (sha256 (concat market-id (unwrap-panic (principal-destruct? tx-sender)))))
+    (prediction-id (sha256 (concat market-id (unwrap-panic (to-consensus-buff? tx-sender)))))
     (current-block stacks-block-height)
     (trading-fee (calculate-trading-fee stake-amount))
     (net-stake (- stake-amount trading-fee))
@@ -507,7 +507,7 @@
   (let (
     (market-data (unwrap! (map-get? prediction-markets { market-id: market-id }) ERR_INVALID_MARKET))
     (pool-data (unwrap! (map-get? liquidity-pools { market-id: market-id }) ERR_INVALID_MARKET))
-    (position-id (sha256 (concat market-id (unwrap-panic (principal-destruct? tx-sender)))))
+    (position-id (sha256 (concat market-id (unwrap-panic (to-consensus-buff? tx-sender)))))
     (current-block stacks-block-height)
   )
     (asserts! (is-eq (get status market-data) MARKET_OPEN) ERR_MARKET_CLOSED)
